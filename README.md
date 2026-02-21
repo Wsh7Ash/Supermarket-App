@@ -1,97 +1,128 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Supermarket App
 
-# Getting Started
+A full-stack supermarket application with inventory management and POS functionality that works on Android, iOS, and web platforms using React Native and React.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- Supermarket inventory management system
+- Add/remove items from inventory
+- Shopping cart functionality
+- Real-time stock tracking
+- Price calculation
+- Cross-platform support (Android, iOS, Web)
+- Consistent UI across platforms
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js (v16 or higher)
+- npm or yarn
+- For mobile development:
+  - Android Studio (for Android)
+  - Xcode (for iOS, macOS only)
 
-```sh
-# Using npm
-npm start
+## Getting Started
 
-# OR using Yarn
-yarn start
+### Web Version
+
+1. Navigate to the web directory:
+   ```bash
+   cd web/web
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm start
+   ```
+   The app will open in your browser at http://localhost:3000
+
+### Mobile Versions (React Native)
+
+1. Install dependencies in the root directory:
+   ```bash
+   npm install
+   ```
+
+2. For Android:
+   ```bash
+   npm run android
+   ```
+   Make sure you have an Android emulator running or a physical device connected.
+
+3. For iOS (macOS only):
+   ```bash
+   npm run ios
+   ```
+   Make sure you have Xcode installed.
+
+## Functionality
+
+- **Inventory Management**: Add new products with name, price, and quantity
+- **Stock Tracking**: Real-time inventory updates when items are added to cart
+- **Shopping Cart**: Add/remove items and calculate totals
+- **POS Features**: Ready for point-of-sale operations
+
+## Project Structure
+
+- `/`: Main React Native application (mobile)
+- `/web/web`: Web version using Create React App
+- `/components`: Shared components for both platforms
+- `/web/web/src/components`: Web-specific components
+
+## Running Tests
+
+For web version:
+```bash
+cd web/web
+npm test
 ```
 
-## Step 2: Build and run your app
+For mobile version:
+```bash
+npm test
+```
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Building for Production
+
+### Web
+```bash
+cd web/web
+npm run build
+```
 
 ### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npx react-native run-android --variant=release
 ```
 
 ### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npx react-native run-ios --configuration=Release
 ```
 
-Then, and every time you update your native dependencies, run:
+## Troubleshooting
 
-```sh
-bundle exec pod install
-```
+- If you encounter dependency issues, try cleaning the cache:
+  ```bash
+  npm start -- --reset-cache
+  ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+- For Android issues, make sure your environment variables are set correctly.
 
-```sh
-# Using npm
-npm run ios
+- For iOS issues (on macOS), ensure Xcode Command Line Tools are installed:
+  ```bash
+  xcode-select --install
+  ```
 
-# OR using Yarn
-yarn ios
-```
+## Technologies Used
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- React Native: For cross-platform mobile development
+- React: For web development
+- TypeScript: For type safety
+- React Native Web: For sharing components between platforms
+- Metro: JavaScript bundler for React Native
+- Webpack: Module bundler for web version
